@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>LIMBER · Modal System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">LIMBER<span>UI</span></div>
+    <nav class="top-actions">
+        <button id="helpBtn">❔</button>
+        <button id="notifyBtn">🔔</button>
+        <button id="profileBtn">👤</button>
+    </nav>
+</header>
+
+<main class="layout">
+    <section class="hero">
+        <h1>Sistema Profesional de Modales</h1>
+        <p>Componentes interactivos con JavaScript puro y diseño premium.</p>
+    </section>
+
+    <section class="actions">
+        <button class="action-btn primary" data-modal="formModal">📝 Formulario</button>
+        <button class="action-btn success" data-modal="confirmModal">✅ Confirmación</button>
+        <button class="action-btn info" data-modal="infoModal">ℹ️ Información</button>
+        <button class="action-btn gallery" data-modal="galleryModal">🖼️ Galería</button>
+    </section>
+
+    <section class="benefits">
+        <div class="benefit">⚡ Animaciones suaves</div>
+        <div class="benefit">🔒 Bloqueo de fondo</div>
+        <div class="benefit">♿ Accesible</div>
+        <div class="benefit">📱 Responsive</div>
+    </section>
+</main>
+
+<!-- MODAL FORM -->
+<div class="modal" id="formModal">
+    <div class="overlay"></div>
+    <div class="modal-box">
+        <button class="close">×</button>
+        <h2>Contacto LIMBER</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Nombre" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Mensaje" required></textarea>
+            <button class="submit">Enviar</button>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL CONFIRM -->
+<div class="modal" id="confirmModal">
+    <div class="overlay"></div>
+    <div class="modal-box small">
+        <button class="close">×</button>
+        <div class="icon success">✔</div>
+        <h2>¿Confirmar acción?</h2>
+        <p>No podrás revertir este cambio.</p>
+        <div class="modal-actions">
+            <button class="secondary close-btn">Cancelar</button>
+            <button class="confirm">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL INFO -->
+<div class="modal" id="infoModal">
+    <div class="overlay"></div>
+    <div class="modal-box">
+        <button class="close">×</button>
+        <div class="icon info">ℹ</div>
+        <h2>Sobre este sistema</h2>
+        <ul>
+            <li>✔ JavaScript puro</li>
+            <li>✔ Animaciones CSS</li>
+            <li>✔ Cerrar con ESC</li>
+            <li>✔ Click fuera</li>
+        </ul>
+    </div>
+</div>
+
+<!-- MODAL GALLERY -->
+<div class="modal" id="galleryModal">
+    <div class="overlay"></div>
+    <div class="modal-box large">
+        <button class="close">×</button>
+        <h2>Galería Visual</h2>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1518441902117-fc8d02d33f7a?w=500">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500">
+            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=500">
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

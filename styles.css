@@ -1,0 +1,221 @@
+:root {
+    --bg: #050b16;
+    --glass: rgba(255,255,255,0.08);
+    --primary: #00f5ff;
+    --success: #4caf50;
+    --info: #2196f3;
+    --text: #eaeaea;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+body.modal-open { overflow: hidden; }
+
+/* TOPBAR */
+.topbar {
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+}
+
+.brand {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+.brand span { color: var(--primary); }
+
+.top-actions button {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--text);
+    cursor: pointer;
+    margin-left: 1rem;
+}
+
+/* MAIN */
+.layout {
+    max-width: 1100px;
+    margin: auto;
+    padding: 3rem 2rem;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: #000;
+}
+
+.primary { background: linear-gradient(135deg, #00f5ff, #2979ff); }
+.success { background: var(--success); color: white; }
+.info { background: var(--info); color: white; }
+.gallery { background: #ff9800; color: white; }
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.benefit {
+    background: var(--glass);
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* MODALS */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.active { display: flex; }
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(6px);
+}
+
+.modal-box {
+    position: relative;
+    background: #0b1220;
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+    animation: pop 0.4s ease;
+    z-index: 1;
+}
+
+.modal-box.small { max-width: 400px; }
+.modal-box.large { max-width: 900px; }
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 1.8rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin: auto;
+}
+
+.icon.success { background: #143d26; color: var(--success); }
+.icon.info { background: #102f4a; color: var(--info); }
+
+form input, form textarea {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: none;
+}
+
+.submit, .confirm {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.secondary {
+    background: #444;
+    color: white;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 12px;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* TOAST */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary);
+    color: #000;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.toast.show { opacity: 1; }
